@@ -3103,6 +3103,147 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   }
 }
 
+    /* ========================================================
+   CAPA AMBIENTAL SVG (ESTRELLAS ORGÁNICAS + LUCIÉRNAGAS)
+   ======================================================== */
+.jukebox-ambient-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+
+.jukebox-ambient-svg .star {
+  animation: jukeStarOrganic 16.5s infinite;
+}
+
+/* Cada estrella tiene coordenadas únicas (Norte, Sur, Lejano) y ritmos distintos */
+.jukebox-ambient-svg .star:nth-child(1) {
+  --dx1: 28px;  --dy1: -36px; /* Salto amplio hacia el Norte */
+  --dx2: -22px; --dy2: 14px;
+  animation-duration: 15s;
+}
+
+.jukebox-ambient-svg .star:nth-child(2) {
+  --dx1: -42px; --dy1: 26px;  /* Salto lejano hacia el Sur-Oeste */
+  --dx2: 16px;  --dy2: -18px;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.jukebox-ambient-svg .star:nth-child(3) {
+  --dx1: -14px; --dy1: -44px; /* Muy al Norte */
+  --dx2: 34px;  --dy2: 12px;
+  animation-duration: 16.5s;
+  animation-delay: -11s;
+}
+
+.jukebox-ambient-svg .star:nth-child(4) {
+  --dx1: 38px;  --dy1: 22px;  /* Hacia el Sur-Este */
+  --dx2: -18px; --dy2: -28px;
+  animation-duration: 19.5s;
+  animation-delay: -3s;
+}
+
+.jukebox-ambient-svg .star:nth-child(5) {
+  --dx1: -32px; --dy1: -24px; /* Diagonal Norte-Oeste */
+  --dx2: 12px;  --dy2: 32px;  /* Hacia el Sur */
+  animation-duration: 17s;
+  animation-delay: -9s;
+}
+
+.jukebox-ambient-svg .star:nth-child(6) {
+  --dx1: 15px;  --dy1: 35px;  /* Salto marcado al Sur */
+  --dx2: -36px; --dy2: -12px;
+  animation-duration: 21s;
+  animation-delay: -14s;
+}
+
+.jukebox-ambient-svg .star:nth-child(7) {
+  --dx1: 45px;  --dy1: -15px; /* Salto lejano al Este */
+  --dx2: -12px; --dy2: 24px;
+  animation-duration: 15.8s;
+  animation-delay: -7s;
+}
+
+@keyframes jukeStarOrganic {
+  /* 1. Destello en Posición Original (A) */
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px);
+    animation-timing-function: ease-in-out;
+  }
+  16% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+    animation-timing-function: ease-in-out;
+  }
+  /* Apagada en A -> Salto instantáneo a Posición B */
+  33.2% {
+    opacity: 0;
+    transform: translate(0px, 0px);
+  }
+  33.3% {
+    opacity: 0;
+    transform: translate(var(--dx1), var(--dy1));
+    animation-timing-function: ease-in-out;
+  }
+
+  /* 2. Destello en Posición B (Norte/Sur/Lejano) */
+  50% {
+    opacity: 1;
+    transform: translate(var(--dx1), var(--dy1));
+    animation-timing-function: ease-in-out;
+  }
+  /* Apagada en B -> Salto instantáneo a Posición C */
+  66.5% {
+    opacity: 0;
+    transform: translate(var(--dx1), var(--dy1));
+  }
+  66.6% {
+    opacity: 0;
+    transform: translate(var(--dx2), var(--dy2));
+    animation-timing-function: ease-in-out;
+  }
+
+  /* 3. Destello en Posición C */
+  83% {
+    opacity: 1;
+    transform: translate(var(--dx2), var(--dy2));
+    animation-timing-function: ease-in-out;
+  }
+  /* Apagada en C -> Regreso invisible a Posición A */
+  99.9% {
+    opacity: 0;
+    transform: translate(var(--dx2), var(--dy2));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0px, 0px);
+  }
+}
+
+
+
+/* Luciérnagas (intactas) */
+.jukebox-ambient-svg .firefly {
+  animation: jukeFloatUp 4.5s ease-in-out infinite alternate;
+}
+.jukebox-ambient-svg .f2 { animation-delay: 1.5s; }
+.jukebox-ambient-svg .f3 { animation-delay: 2.7s; }
+
+@keyframes jukeFloatUp {
+  0% { transform: translate(0, 0); opacity: 0.25; }
+  50% { transform: translate(5px, -7px); opacity: 1; }
+  100% { transform: translate(-4px, -14px); opacity: 0.3; }
+}
+
+
 
 </style>
     
@@ -4805,6 +4946,52 @@ document.addEventListener("DOMContentLoaded", function() {
 <video id="bg-video-2" muted loop playsinline class="background-video">
 </video>
 
+
+<!-- CAPA AMBIENTAL DEPURADA: ESTRELLAS EN DESTELLO Y LUCIÉRNAGAS -->
+<svg class="jukebox-ambient-svg" viewBox="0 0 768 1376" preserveAspectRatio="xMidYMid meet" xmlns="http://w3.org">
+    <defs>
+    <!-- Resplandor azulado igualado al cielo de la ilustración -->
+    <filter id="jukeStarGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <!-- Halo exterior azul cian suave -->
+      <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#5cc8ff" flood-opacity="0.9" />
+      <!-- Halo interior azul hielo -->
+      <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#bce8ff" flood-opacity="1" />
+    </filter>
+
+    <!-- Resplandor cálido para luciérnagas (intacto) -->
+    <filter id="jukeFireflyGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Forma de estrella de 4 puntas (destello fino) -->
+    <path id="pixelStar" d="M 0,-6.5 L 1.3,-1.3 L 6.5,0 L 1.3,1.3 L 0,6.5 L -1.3,1.3 L -6.5,0 L -1.3,-1.3 Z" />
+  </defs>
+
+  <!-- 1. ESTRELLAS ESTÁTICAS EN TONO AZUL HIELO DEL CIELO ORIGINAL -->
+  <g fill="#dff5ff" filter="url(#jukeStarGlow)">
+    <use href="#pixelStar" x="195" y="165" class="star s1" />
+    <use href="#pixelStar" x="385" y="110" class="star s2" />
+    <use href="#pixelStar" x="580" y="145" class="star s3" />
+    <use href="#pixelStar" x="115" y="220" class="star s2" />
+    <use href="#pixelStar" x="650" y="210" class="star s1" />
+    <use href="#pixelStar" x="485" y="185" class="star s3" />
+    <use href="#pixelStar" x="280" y="95" class="star s1" />
+  </g>
+
+
+  <!-- 2. LUCIÉRNAGAS EN EL BOSQUE (Intactas) -->
+  <g fill="#fde047" filter="url(#jukeFireflyGlow)">
+    <circle cx="145" cy="950" r="2.5" class="firefly f1" />
+    <circle cx="615" cy="1010" r="2.5" class="firefly f2" />
+    <circle cx="265" cy="1220" r="2" class="firefly f3" />
+    <circle cx="490" cy="1180" r="2.5" class="firefly f1" />
+    <circle cx="320" cy="730" r="2" class="firefly f2" />
+  </g>
+</svg>
         
         
 
