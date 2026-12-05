@@ -405,17 +405,20 @@ body {
   z-index: 22;
   pointer-events: none;
   
- animation: breatheGlow 3s ease-in-out infinite alternate;
+ /* Sombra fija (se calcula 1 sola vez) */
+  filter: drop-shadow(0 0 8px rgba(32, 161, 123, 0.55));
+  
+  /* Solo animamos opacity (100% fluido en móvil) */
+  animation: breatheGlowFast 3s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
-@keyframes breatheGlow {
+@keyframes breatheGlowFast {
   0% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
+    opacity: 0.35;
   }
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
   }
 }
 
