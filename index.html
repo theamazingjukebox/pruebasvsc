@@ -405,48 +405,8 @@ body {
   z-index: 22;
   pointer-events: none;
   
-   /* Agregamos la animación */
-  animation: breatheGlow 3s ease-in-out infinite alternate;
+
 }
-
-@keyframes breatheGlow {
-  0% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
-  }
-  100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
-  }
-}
-
-
-/* Capa de glow pulsante */
-.overlay-glow {
-  /* --- CONTROLES DEL GLOW (Modifica esto a tu gusto) --- */
-  --glow-velocidad: 1s;     /* Tiempo de cada pulso */
-  --glow-desenfoque: 1px;    /* Qué tanto se expande el brillo */
-  --glow-brillo: 1;         /* Intensidad de luz (1 es normal) */
-  --glow-opacidad-min: 0;   /* Brillo mínimo al respirar */
-  --glow-opacidad-max: 0.4;   /* Brillo máximo al respirar */
-  /* --------------------------------------------------- */
-
-  z-index: 22; /* Un nivel arriba de tu imagen original (20) */
-  mix-blend-mode: screen; /* Proyecta la luz por delante sin tapar la base */
-  animation: pulsoGlow var(--glow-velocidad) ease-in-out infinite alternate;
-}
-
-@keyframes pulsoGlow {
-  0% {
-    opacity: var(--glow-opacidad-min);
-    filter: blur(calc(var(--glow-desenfoque) * 0.5))  brightness(1);
-  }
-  100% {
-    opacity: var(--glow-opacidad-max);
-    filter: blur(var(--glow-desenfoque))  brightness(var(--glow-brillo));
-  }
-}
-
 
 
 
