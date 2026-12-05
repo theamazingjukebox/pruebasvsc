@@ -405,23 +405,22 @@ body {
   z-index: 22;
   pointer-events: none;
   
+  filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
+  
+  /* Solo animamos opacity (100% fluido en móvil) */
+  animation: breatheGlowFast 3s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    .overlay3 {
-         animation: breatheGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes breatheGlow {
+@keyframes breatheGlowFast {
   0% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
+    opacity: 0.35;
   }
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
   }
 }
+
 
 
 
