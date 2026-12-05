@@ -5792,6 +5792,14 @@ document.addEventListener("DOMContentLoaded", function() {
     const CYAN_COLOR = '#a4efe9'; // El cian místico oficial de tu plataforma
 
     let mouse = { x: -1000, y: -1000 };
+    let isHexLoopRunning = false; // 💤 Control mínimo para dormir el motor sin acción
+
+    function wakeHexGrid() {
+      if (!isHexLoopRunning) {
+        isHexLoopRunning = true;
+        requestAnimationFrame(renderHexGrid);
+      }
+    }
 
     // Sincronizar el lienzo con el tamaño total de la pantalla del usuario
     function resize() {
@@ -5805,23 +5813,10 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener('mousemove', function(e) {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      wakeHexGrid();
     });
 
     // Si el mouse sale de la ventana del navegador, apagamos la red
-    window.addEventListener('mouseleave', function() {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    });
-
-
-        // ==========================================
-    // ESCUCHADORES DE MOUSE EXISTENTES (PC)
-    // ==========================================
-    window.addEventListener('mousemove', function(e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
     window.addEventListener('mouseleave', function() {
       mouse.x = -1000;
       mouse.y = -1000;
@@ -5836,6 +5831,7 @@ document.addEventListener("DOMContentLoaded", function() {
         // Extraemos las coordenadas del primer dedo de forma precisa
         mouse.x = e.touches[0].clientX;
         mouse.y = e.touches[0].clientY;
+        wakeHexGrid();
       }
     }
 
@@ -5901,12 +5897,12 @@ document.addEventListener("DOMContentLoaded", function() {
       ctx.closePath();
     }
 
-       // 🔄 BUCLE DE RENDERIZADO INFINITO (CON GEOMETRÍA DE PANAL PERFECTA)
+    // 🔄 BUCLE DE RENDERIZADO INFINITO (CON GEOMETRÍA DE PANAL PERFECTA)
     function renderHexGrid() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (mouse.x === -1000) {
-        requestAnimationFrame(renderHexGrid);
+        isHexLoopRunning = false; // 💤 Se detiene aquí al limpiar, sin pedir otro frame hasta que haya acción
         return;
       }
 
@@ -5961,12 +5957,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
       requestAnimationFrame(renderHexGrid);
     }
-
-
-    // Inicializar el bucle de renderizado
-    renderHexGrid();
   });
 })();
+
 
 
 
