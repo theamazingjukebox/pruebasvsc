@@ -2529,7 +2529,7 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   position: absolute;
   
   /* 👇 UNA SOLA POSICIÓN PARA TODAS LAS PANTALLAS 👇 */
-  top: 39.5%;   /* Ajusta este % verticalmente al gusto */
+  top: 40%;   /* Ajusta este % verticalmente al gusto */
   left: 70%;  /* Ajusta este % horizontalmente al borde de la rocola */
   
   height: 240px;
@@ -2537,6 +2537,16 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   
   /* CRUCIAL: Reactiva los clics dentro de un padre con pointer-events: none */
   pointer-events: auto;
+}
+
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+
+.juke-commands-container {
+        top: 39.5%; /* Sincronizado simétricamente con tu barra derecha */
+  left: 69.7%; /* Se ancla al extremo derecho de la pantalla */
+   
+        
+    }
 }
 
 
