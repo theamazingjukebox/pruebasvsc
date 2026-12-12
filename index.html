@@ -2529,11 +2529,11 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   position: absolute;
   
   /* 👇 UNA SOLA POSICIÓN PARA TODAS LAS PANTALLAS 👇 */
-  top: 37.5%;   /* Ajusta este % verticalmente al gusto */
+  top: 39.5%;   /* Ajusta este % verticalmente al gusto */
   left: 69.5%;  /* Ajusta este % horizontalmente al borde de la rocola */
   
-  height: 17.5%; /* 240px / 1376px ≈ 17.44% */
-  width: auto;
+  width: 31.25%;   /* 240px / 768px = 31.25% (Ancho máximo cuando abre) */
+  height: auto;  /* 240px / 1376px = 17.44% */
   z-index: 19;
   
   /* CRUCIAL: Reactiva los clics dentro de un padre con pointer-events: none */
@@ -2541,6 +2541,17 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
 }
 
 
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+ .juke-commands-container {
+   /* 👇 UNA SOLA POSICIÓN PARA TODAS LAS PANTALLAS 👇 */
+  top: 37.5%;   /* Ajusta este % verticalmente al gusto */
+  left: 69.5%;  /* Ajusta este % horizontalmente al borde de la rocola */
+  
+  height: 17.5%; /* 240px / 1376px ≈ 17.44% */
+  width: auto;
+        
+    }
+}
 
 
 
