@@ -3357,6 +3357,13 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
 }
 
 
+.background-video-poster {
+  background-image: url("Copia%20de%20v1%20(4.1).png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
 
 </style>
     
@@ -5061,7 +5068,16 @@ document.addEventListener("DOMContentLoaded", function() {
         
         
 
-<video id="bg-video-1" autoplay muted loop playsinline poster="Copia%20de%20v1%20(4.1).png" class="background-video">
+<video
+  id="bg-video-1"
+  width="768"
+  height="1376"
+  autoplay
+  muted
+  loop
+  playsinline
+  class="background-video background-video-poster"
+>
 </video>
 
 <video id="bg-video-2" muted loop playsinline class="background-video">
