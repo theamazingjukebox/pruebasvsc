@@ -21,16 +21,13 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.json">
 <link rel="preload" as="image" href="icon512.png" fetchpriority="high">
+<link rel="preload" href="ajlivechat.css" as="style">
+<link rel="preload" href="topprueba3.1.svg" as="image">
+<link rel="preload" href="pruebaoverlay3.1.svg" as="image">
+<link rel="preload" href="Copia de v1 (4.1).png" as="image" fetchpriority="high">
 <style>
 
-      html.is-loading {
-    visibility: hidden;
-    background-color: #05080c;
-  }
 
-  html.is-loading #loading-screen {
-    visibility: visible;
-  }
 
     button, a, img {
     outline: none;
@@ -4097,15 +4094,7 @@ const songInfo = {
 
 };
 
-      document.documentElement.classList.add('is-loading');
-
-  function showPage() {
-    document.documentElement.classList.remove('is-loading');
-  }
-
-  window.addEventListener('load', showPage, { once: true });
-  setTimeout(showPage, 1500);
-
+      
 
 // ======================
 // YOUTUBE SETUP (PERSISTENTE)
