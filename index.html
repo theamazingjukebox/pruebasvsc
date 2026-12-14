@@ -23,6 +23,15 @@
 <link rel="preload" as="image" href="icon512.png" fetchpriority="high">
 <style>
 
+      html.is-loading {
+    visibility: hidden;
+    background-color: #05080c;
+  }
+
+  html.is-loading #loading-screen {
+    visibility: visible;
+  }
+
     button, a, img {
     outline: none;
     -webkit-tap-highlight-color: transparent; /* Evita el borde azul en dispositivos móviles */
@@ -802,7 +811,6 @@ height: auto;
   position: fixed;
   inset: 0;
   display: flex;
-     background-color: #05080c;
   align-items: center;
   justify-content: center;
   z-index: 9999;
@@ -4088,6 +4096,15 @@ const songInfo = {
 
 
 };
+
+      document.documentElement.classList.add('is-loading');
+
+  function showPage() {
+    document.documentElement.classList.remove('is-loading');
+  }
+
+  window.addEventListener('load', showPage, { once: true });
+  setTimeout(showPage, 1500);
 
 
 // ======================
