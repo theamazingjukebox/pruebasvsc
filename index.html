@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.json">
 <link rel="preload" as="image" href="icon512.png" fetchpriority="high">
-<link rel="preload" href="Copia de v1 (4.1).png" as="image" fetchpriority="high">
+<link rel="preload" href="Copia%20de%20v1%20(4.1).png" as="image" fetchpriority="high">
 <style>
 
 
@@ -5061,7 +5061,7 @@ document.addEventListener("DOMContentLoaded", function() {
         
         
 
-<video id="bg-video-1" autoplay muted loop playsinline poster="Copia de v1 (4.1).png" class="background-video">
+<video id="bg-video-1" autoplay muted loop playsinline poster="Copia%20de%20v1%20(4.1).png" class="background-video">
 </video>
 
 <video id="bg-video-2" muted loop playsinline class="background-video">
@@ -6053,7 +6053,13 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 
 
-
+const posterPreload = new Image();
+  posterPreload.fetchPriority = "high";
+  posterPreload.decoding = "sync";
+  posterPreload.src = "Copia%20de%20v1%20(4.1).png";
+  if (posterPreload.decode) {
+    posterPreload.decode().catch(() => {});
+  }
 
 
 </script>
